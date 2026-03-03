@@ -1,0 +1,15 @@
+# Multi-stage build for Rust FHE Engine
+FROM rust:1.75-slim as builder
+
+WORKDIR /usr/src/engine-fhe
+COPY . .
+
+# Build the release binary
+RUN cargo build --release
+
+# Output stage
+FROM debian:bookworm-slim
+RUN apt-get update && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /usr/src/engine-fhe/target/release/engine-fhe /usr/local/bin/engine-fhe
+
+CMD ["engine-fhe"]
