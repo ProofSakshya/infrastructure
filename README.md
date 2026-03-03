@@ -7,11 +7,19 @@ This directory contains the infrastructure-as-code and orchestration configurati
 - **Docker**: Local orchestration for services (`gateway-tee`, `engine-fhe`).
 - **Terraform**: Provisioning cloud infrastructure (AWS Nitro Enclaves).
 
+## 🔗 Repositories
+
+- **FHE Engine**: [ProofSakshya/engine-fhe](https://github.com/ProofSakshya/engine-fhe)
+- **Gateway TEE**: [ProofSakshya/gateway-tee](https://github.com/ProofSakshya/gateway-tee)
+
 ---
 
 ## 🐳 Local Development (Docker)
 
 Quickly spin up the Sakshya stack using Docker Compose.
+
+> [!IMPORTANT]
+> This setup expects the `engine-fhe` and `gateway-tee` repositories to be cloned in the same parent directory as the `infrastructure` directory.
 
 ### Prerequisites
 - [Docker](https://docs.docker.com/get-docker/)

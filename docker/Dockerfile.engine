@@ -9,6 +9,7 @@ RUN cargo build --release
 
 # Output stage
 FROM debian:bookworm-slim
+LABEL org.opencontainers.image.source=https://github.com/ProofSakshya/engine-fhe
 RUN apt-get update && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /usr/src/engine-fhe/target/release/engine-fhe /usr/local/bin/engine-fhe
 
